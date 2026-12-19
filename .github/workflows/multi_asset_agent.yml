@@ -1,0 +1,49 @@
+name: Multi-Asset-Momentum-Agent (Probelauf)
+
+on:
+  schedule:
+    - cron: '0 8 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: 'live = Tageslauf, backtest = Rückrechnung ueber ca. 11 Jahre'
+        default: 'live'
+        type: choice
+        options:
+          - live
+          - backtest
+
+permissions:
+  contents: write
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repo laden
+        uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Pakete installieren
+        run: pip install yfinance pandas numpy
+
+      - name: Agent ausführen
+        run: |
+          if [ "${{ github.event.inputs.modus }}" = "backtest" ]; then
+            python multi_asset_agent.py --backtest
+          else
+            python multi_asset_agent.py
+          fi
+
+      - name: Zustand dauerhaft speichern
+        if: ${{ github.event.inputs.modus != 'backtest' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add state_multi.json
+          git diff --staged --quiet || git commit -m "Update state_multi.json"
+          git push
