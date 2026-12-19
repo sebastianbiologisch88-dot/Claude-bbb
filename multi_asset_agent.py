@@ -78,7 +78,8 @@ def load_prices(years):
 
     tickers = list(UNIVERSE) + ["EURUSD=X"]
     raw = yf.download(tickers, period=f"{years}y", interval="1d",
-                      auto_adjust=True, progress=False, group_by="column")["Close"]
+                      auto_adjust=True, progress=False, group_by="column",
+                      threads=False)["Close"]
     df = raw.copy()
     df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
     df = df.sort_index()
@@ -87,7 +88,7 @@ def load_prices(years):
         if t in df.columns and cur == "USD":
             df[t] = df[t] / fx
     df = df.ffill(limit=5)
-    df = df[df.index.dayofweek < 5]
+    df = df[df.index.day_of_week < 5]
     today = pd.Timestamp(datetime.now(timezone.utc).date())
     df = df[df.index < today]          # heutigen, unfertigen Tag verwerfen
     return df.dropna(how="all")
