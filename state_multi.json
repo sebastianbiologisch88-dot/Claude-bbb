@@ -1,0 +1,63 @@
+{
+  "start_date": "2026-12-18",
+  "start_eur": 300.0,
+  "cash_eur": 15.0,
+  "positions": {
+    "META": 0.04625568300451663,
+    "AMZN": 0.1541985413365851,
+    "AAPL": 0.19411327270990766,
+    "DBC": 2.7342664738650124,
+    "VNQ": 0.9011403682636044
+  },
+  "benchmark": {
+    "ACWI": 2.1603887297234277,
+    "BTC-EUR": 0.004904367121801545,
+    "ETH-EUR": 0.06341558028808296
+  },
+  "last_data_date": "2026-12-18",
+  "last_rebalance_month": "2026-12",
+  "halted": false,
+  "history": [
+    [
+      "2026-12-18",
+      299.72
+    ]
+  ],
+  "trade_log": [
+    {
+      "date": "2026-12-18",
+      "side": "KAUF",
+      "t": "META",
+      "eur": 30.74,
+      "why": "Rang 1, Score +18 %, Ziel 10 %"
+    },
+    {
+      "date": "2026-12-18",
+      "side": "KAUF",
+      "t": "AMZN",
+      "eur": 38.03,
+      "why": "Rang 4, Score +12 %, Ziel 13 %"
+    },
+    {
+      "date": "2026-12-18",
+      "side": "KAUF",
+      "t": "AAPL",
+      "eur": 61.16,
+      "why": "Rang 3, Score +13 %, Ziel 20 %"
+    },
+    {
+      "date": "2026-12-18",
+      "side": "KAUF",
+      "t": "DBC",
+      "eur": 74.4,
+      "why": "Rang 2, Score +15 %, Ziel 25 %"
+    },
+    {
+      "date": "2026-12-18",
+      "side": "KAUF",
+      "t": "VNQ",
+      "eur": 80.67,
+      "why": "Rang 5, Score +11 %, Ziel 27 %"
+    }
+  ]
+}
