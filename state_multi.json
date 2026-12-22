@@ -14,13 +14,17 @@
     "BTC-EUR": 0.004904367121801545,
     "ETH-EUR": 0.06341558028808296
   },
-  "last_data_date": "2026-12-18",
+  "last_data_date": "2026-12-21",
   "last_rebalance_month": "2026-12",
   "halted": false,
   "history": [
     [
       "2026-12-18",
       299.72
+    ],
+    [
+      "2026-12-21",
+      300.76
     ]
   ],
   "trade_log": [
