@@ -1,12 +1,11 @@
 {
   "start_date": "2026-12-18",
   "start_eur": 300.0,
-  "cash_eur": 15.0,
+  "cash_eur": 86.129803,
   "positions": {
     "META": 0.04625568300451663,
     "AMZN": 0.1541985413365851,
     "AAPL": 0.19411327270990766,
-    "DBC": 2.7342664738650124,
     "VNQ": 0.9011403682636044
   },
   "benchmark": {
@@ -14,7 +13,7 @@
     "BTC-EUR": 0.004904367121801545,
     "ETH-EUR": 0.06341558028808296
   },
-  "last_data_date": "2026-12-28",
+  "last_data_date": "2026-12-29",
   "last_rebalance_month": "2026-12",
   "halted": false,
   "history": [
@@ -45,6 +44,10 @@
     [
       "2026-12-28",
       302.75
+    ],
+    [
+      "2026-12-29",
+      301.68
     ]
   ],
   "trade_log": [
@@ -82,6 +85,13 @@
       "t": "VNQ",
       "eur": 80.67,
       "why": "Rang 5, Score +11 %, Ziel 27 %"
+    },
+    {
+      "date": "2026-12-29",
+      "side": "VERKAUF",
+      "t": "DBC",
+      "eur": 71.13,
+      "why": "Kurs unter 200-Tage-Linie oder negatives Momentum"
     }
   ]
 }
